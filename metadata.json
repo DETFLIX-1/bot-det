@@ -1,0 +1,8 @@
+{
+  "name": "detflix-bot",
+  "description": "Telegram bot manager to auto-respond with movie and drama download links and send automated broadcasts to subscribers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

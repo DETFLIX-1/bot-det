@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: detflix-telegram-movie-bot
+    env: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false

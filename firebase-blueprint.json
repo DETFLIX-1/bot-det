@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "movies": {
+      "title": "Movie Catalog",
+      "description": "Collection of movie and series download cards managed by the admin",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "type": { "type": "string", "enum": ["movie", "series", "anime", "kdrama", "jdrama", "cdrama"] },
+        "year": { "type": "number" },
+        "genres": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "rating": { "type": "number" },
+        "poster": { "type": "string" },
+        "synopsis": { "type": "string" },
+        "qualities": { "type": "array" },
+        "episodes": { "type": "array" },
+        "seasonLabels": { "type": "object" },
+        "fastDownloadUrl": { "type": "string" },
+        "telegramChannelUrl": { "type": "string" },
+        "downloadsCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "type"]
+    },
+    "subscribers": {
+      "title": "Telegram Subscribers",
+      "description": "Bot subscribers registered from Telegram chats",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "firstName": { "type": "string" },
+        "username": { "type": "string" },
+        "joinedAt": { "type": "string" },
+        "lastActive": { "type": "string" },
+        "queriesCount": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    },
+    "logs": {
+      "title": "Activity Logs",
+      "description": "Incoming queries and bot responses",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string" },
+        "type": { "type": "string" },
+        "chatId": { "type": "string" },
+        "userName": { "type": "string" },
+        "query": { "type": "string" },
+        "response": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "bot_config": {
+      "title": "Bot Configuration",
+      "description": "Telegram bot settings and greeting templates",
+      "type": "object",
+      "properties": {
+        "token": { "type": "string" },
+        "welcomeMessage": { "type": "string" },
+        "notFoundMessage": { "type": "string" },
+        "autoNotifyOnNewContent": { "type": "boolean" },
+        "channelUrl": { "type": "string" },
+        "allowForward": { "type": "boolean" },
+        "forwardDisabledChatIds": { "type": "array", "items": { "type": "string" } },
+        "forwardEnabledChatIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "simulator_messages": {
+      "title": "Simulator Chat Messages",
+      "description": "Persisted chat history for the Telegram simulator so chats are never lost on page refresh",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "bot"] },
+        "text": { "type": "string" },
+        "caption": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "buttons": { "type": "array" }
+      },
+      "required": ["id", "sender", "timestamp"]
+    },
+    "broadcasts": {
+      "title": "Broadcast Notifications & Polls",
+      "description": "Push notification history, file deliveries and interactive polls with subscriber votes",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "fileId": { "type": "string" },
+        "buttonText": { "type": "string" },
+        "buttonUrl": { "type": "string" },
+        "isPoll": { "type": "boolean" },
+        "pollOptions": { "type": "array", "items": { "type": "string" } },
+        "pollVotes": { "type": "array" },
+        "sentAt": { "type": "string" },
+        "recipientCount": { "type": "number" },
+        "successCount": { "type": "number" },
+        "failedCount": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["title", "message", "sentAt"]
+    }
+  },
+  "security": {
+    "rules": "Allow public read and write for the movie bot dashboard and telegram bot integration."
+  }
+}
