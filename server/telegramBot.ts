@@ -1336,10 +1336,18 @@ export function formatMovieTelegramResponse(movie: MovieItem) {
     }
   }
 
-  // Official telegram channel link if present (clean layout)
+  // Direct Bot Start Link button (+ Official telegram channel link if present)
+  const botUsername = getStore().config.botInfo?.username || 'allmovie8u_bot';
+  const rawCode = (movie.code || '').trim();
+  const safeStartCode = /^[A-Za-z0-9_-]{1,64}$/.test(rawCode) ? rawCode : movie.id.replace(/^m-/, '');
+  const startDeepLink = `https://t.me/${botUsername}?start=${safeStartCode}`;
+  const bottomRow: Array<{ text: string; url: string }> = [
+    { text: '🔗 Start Link', url: startDeepLink }
+  ];
   if (movie.telegramChannelUrl) {
-    inlineKeyboard.push([{ text: '📢 Official Channel', url: ensureValidUrl(movie.telegramChannelUrl) }]);
+    bottomRow.push({ text: '📢 Official Channel', url: ensureValidUrl(movie.telegramChannelUrl) });
   }
+  inlineKeyboard.push(bottomRow);
 
   return {
     caption: text,

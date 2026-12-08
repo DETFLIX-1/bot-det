@@ -55,7 +55,9 @@ import { getSubscribersFromFirebase, getLogsFromFirebase, deleteLogFromFirebase,
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const isCompiledBundle = Boolean(process.argv[1] && process.argv[1].endsWith('.cjs'));
+const isProductionRuntime = process.env.NODE_ENV === 'production' || isCompiledBundle;
+const PORT = isProductionRuntime ? (Number(process.env.PORT) || 3000) : 3000;
 
 function detectPublicCloudBaseUrl(): string {
   const candidates = [
@@ -1118,12 +1120,16 @@ app.post('/api/movies', async (req, res) => {
         : newMovie.type === 'series'
         ? '📺 Web Series'
         : '🎬 Movie';
+    const botUsername = store.config.botInfo?.username || 'allmovie8u_bot';
+    const rawCode = (newMovie.code || '').trim();
+    const safeStartCode = /^[A-Za-z0-9_-]{1,64}$/.test(rawCode) ? rawCode : newMovie.id.replace(/^m-/, '');
+    const startDeepLink = `https://t.me/${botUsername}?start=${safeStartCode}`;
+
     const notifyTitle = `🎉 New ${categoryLabel} Added: ${newMovie.title} (${newMovie.year})`;
     const notifyMsg = `Good news! <b>${newMovie.title}</b> is now available on our bot with multi-quality download links.\n\nType <code>${newMovie.title}</code> or code <code>${newMovie.code}</code> to get direct links instantly!`;
-    const btnUrl = newMovie.fastDownloadUrl || newMovie.telegramChannelUrl || undefined;
 
     // Send in background without blocking response
-    sendBroadcast(notifyTitle, notifyMsg, newMovie.poster, btnUrl ? '📥 Get Download Links' : undefined, btnUrl).catch((err) => {
+    sendBroadcast(notifyTitle, notifyMsg, newMovie.poster, '📥 Get Download Links', startDeepLink).catch((err) => {
       console.warn('Auto broadcast error:', err);
     });
   }
@@ -1993,8 +1999,7 @@ JSON fields:
 // -------------------------------------------------------------
 
 async function startServer() {
-  const isCompiledBundle = Boolean(process.argv[1] && process.argv[1].endsWith('.cjs'));
-  if (process.env.NODE_ENV !== 'production' && !isCompiledBundle) {
+  if (!isProductionRuntime) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
